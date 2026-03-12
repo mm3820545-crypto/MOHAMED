@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع الفيلات النهائي</title>
+<style>
+body{font-family:Arial;margin:0;background:#f2f2f2;}
+header{background:#1e3d59;color:white;text-align:center;padding:20px;}
+nav{background:#16324a;text-align:center;padding:10px;position:relative;}
+nav a, nav button{color:white;margin:5px;text-decoration:none;font-size:16px;}
+.menu-toggle{display:none;font-size:25px;color:white;position:absolute;right:10px;top:5px;cursor:pointer;}
+.nav-links{display:flex;flex-wrap:wrap;justify-content:center;}
+.nav-links a{margin:5px;}
+.slider{width:100%;height:300px;overflow:hidden;}
+.slider img{width:100%;height:300px;object-fit:cover;display:none;}
+#properties{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px;justify-items:center;padding:10px;}
+.property{background:white;width:100%;padding:10px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.2);text-align:center;position:relative;}
+.property img{width:100%;border-radius:10px;cursor:pointer;}
+button.like{background:#ff4081;color:white;border:none;border-radius:50%;width:35px;height:35px;position:absolute;top:10px;right:10px;font-size:18px;}
+.stars span{font-size:20px;cursor:pointer;color:#ccc;margin:0 2px;}
+.thumb-slider{display:flex;overflow-x:auto;gap:5px;padding:5px;}
+.thumb-slider img{width:70px;height:45px;object-fit:cover;border-radius:5px;cursor:pointer;flex-shrink:0;}
+button.book{background:#e91e63;color:white;border:none;padding:8px 12px;margin-top:5px;cursor:pointer;border-radius:5px;}
+#details{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);justify-content:center;align-items:center;z-index:1000;}
+.details-box{background:white;width:90%;max-width:600px;padding:15px;border-radius:10px;text-align:center;position:relative;}
+.details-box img{width:100%;border-radius:10px;margin-bottom:10px;}
+.close{background:red;color:white;border:none;padding:8px 12px;cursor:pointer;border-radius:5px;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏡 موقع بيع الفيلات</h1>
+<p>أفضل الفيلات في مصر</p>
+</header>
+
+<section class="slider">
+<img src="images/house1.jpg" class="slide">
+<img src="images/house2.jpg" class="slide">
+<img src="images/house3.jpg" class="slide">
+</section>
+
+<section id="properties">
+
+<div class="property" data-id="house1" data-location="القاهرة" data-price="3000000">
+<img src="images/house1.jpg" onclick="showDetails('house1')">
+<button class="like" onclick="toggleLike(event)">❤️</button>
+<div class="stars">
+<span onclick="setRating(event,1)">★</span>
+<span onclick="setRating(event,2)">★</span>
+<span onclick="setRating(event,3)">★</span>
+<span onclick="setRating(event,4)">★</span>
+<span onclick="setRating(event,5)">★</span>
+</div>
+<div class="thumb-slider">
+<img src="images/house1.jpg" onclick="showDetails('house1')">
+<img src="images/house1_2.jpg" onclick="showDetails('house1')">
+</div>
+<button class="book" onclick="bookVilla('house1')">حجز الفيلا</button>
+</div>
+
+<div class="property" data-id="house2" data-location="الشيخ زايد" data-price="6500000">
+<img src="images/house2.jpg" onclick="showDetails('house2')">
+<button class="like" onclick="toggleLike(event)">❤️</button>
+<div class="stars">
+<span onclick="setRating(event,1)">★</span>
+<span onclick="setRating(event,2)">★</span>
+<span onclick="setRating(event,3)">★</span>
+<span onclick="setRating(event,4)">★</span>
+<span onclick="setRating(event,5)">★</span>
+</div>
+<div class="thumb-slider">
+<img src="images/house2.jpg" onclick="showDetails('house2')">
+<img src="images/house2_2.jpg" onclick="showDetails('house2')">
+</div>
+<button class="book" onclick="bookVilla('house2')">حجز الفيلا</button>
+</div>
+
+<div class="property" data-id="house3" data-location="الساحل الشمالي" data-price="15000">
+<img src="images/house3.jpg" onclick="showDetails('house3')">
+<button class="like" onclick="toggleLike(event)">❤️</button>
+<div class="stars">
+<span onclick="setRating(event,1)">★</span>
+<span onclick="setRating(event,2)">★</span>
+<span onclick="setRating(event,3)">★</span>
+<span onclick="setRating(event,4)">★</span>
+<span onclick="setRating(event,5)">★</span>
+</div>
+<div class="thumb-slider">
+<img src="images/house3.jpg" onclick="showDetails('house3')">
+<img src="images/house3_2.jpg" onclick="showDetails('house3')">
+</div>
+<button class="book" onclick="bookVilla('house3')">حجز الفيلا</button>
+</div>
+
+</section>
+
+<div id="details">
+<div class="details-box">
+<img id="detailsImg">
+<h3 id="detailsTitle"></h3>
+<p id="detailsLocation"></p>
+<p id="detailsPrice"></p>
+<a id="whatsappBtn" href="" target="_blank"><button>واتساب</button></a>
+<button class="close" onclick="closeDetails()">إغلاق</button>
+</div>
+</div>
+
+<script>
+// بيانات الفيلات
+const villaData = {
+house1:{images:['images/house1.jpg','images/house1_2.jpg'],title:'فيلا للبيع',location:'القاهرة',price:'3,000,000 جنيه',whatsapp:'https://wa.me/201012345678'},
+house2:{images:['images/house2.jpg','images/house2_2.jpg'],title:'فيلا فاخرة',location:'الشيخ زايد',price:'6,500,000 جنيه',whatsapp:'https://wa.me/201076543210'},
+house3:{images:['images/house3.jpg','images/house3_2.jpg'],title:'فيلا للإيجار',location:'الساحل الشمالي',price:'15,000 جنيه',whatsapp:'https://wa.me/201098765432'}
+};
+
+// سلايدر تلقائي
+let slides = document.querySelectorAll(".slide");
+let idx=0;
+function showSlide(){slides.forEach(s=>s.style.display='none');slides[idx].style.display='block';idx++;if(idx>=slides.length)idx=0;}
+setInterval(showSlide,3000);showSlide();
+
+// نافذة التفاصيل
+function showDetails(id){
+let data=villaData[id];
+document.getElementById("detailsImg").src=data.images[0];
+document.getElementById("detailsTitle").innerText=data.title;
+document.getElementById("detailsLocation").innerText="الموقع: "+data.location;
+document.getElementById("detailsPrice").innerText="السعر: "+data.price;
+document.getElementById("whatsappBtn").href=data.whatsapp;
+document.getElementById("details").style.display='flex';
+}
+function closeDetails(){document.getElementById("details").style.display='none';}
+
+// زر الإعجاب
+function toggleLike(e){e.stopPropagation();e.target.style.color=(e.target.style.color==='red')?'white':'red';}
+
+// تقييم النجوم
+function setRating(e,rate){e.stopPropagation();let stars=e.target.parentElement.children;for(let i=0;i<stars.length;i++){stars[i].style.color=(i<rate)?'gold':'#ccc';}}
+
+// حجز الفيلا على واتساب
+function bookVilla(id){
+const data=villaData[id];
+const msg=`مرحبا، أود حجز هذه الفيلا:\n${data.title}\nالموقع: ${data.location}\nالسعر: ${data.price}`;
+window.open(`https://wa.me/201012345678?text=${encodeURIComponent(msg)}`,'_blank'); // ضع رقمك هنا
+}
+</script>
+
+</body>
+</html>
